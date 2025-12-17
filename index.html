@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Point View Engineering and Surveying Consultancy - Professional geodetic engineering and land surveying services in the Philippines">
+<meta name="keywords" content="geodetic engineer, land surveying, subdivision survey, relocation survey, Philippines, Bulacan">
+<title>Point View Engineering and Surveying Consultancy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231e3a8a' width='100' height='100' rx='15'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='white' font-weight='bold'>PV</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1e293b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);z-index:1000;border-bottom:1px solid #e2e8f0}
+.nav-container{max-width:1200px;margin:0 auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:45px;height:45px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
+.logo-text{font-weight:700;font-size:18px;color:#1e3a8a}
+.logo-text span{display:block;font-size:11px;font-weight:500;color:#64748b}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:15px;font-weight:500;color:#475569;transition:color 0.3s}
+.nav-links a:hover{color:#1e3a8a}
+.nav-btn{background:#1e3a8a;color:#fff!important;padding:10px 20px;border-radius:8px;font-weight:600}
+.nav-btn:hover{background:#1e40af}
+.mobile-menu{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.mobile-menu span{width:25px;height:3px;background:#1e3a8a;border-radius:2px}
+
+/* Hero */
+.hero{min-height:100vh;background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 50%,#3b82f6 100%);color:#fff;display:flex;align-items:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-content h1{font-size:48px;font-weight:800;line-height:1.2;margin-bottom:20px}
+.hero-content p{font-size:18px;opacity:0.9;margin-bottom:30px;max-width:500px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:15px 30px;border-radius:10px;font-weight:600;font-size:16px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+.btn-white{background:#fff;color:#1e3a8a}
+.btn-white:hover{background:#f1f5f9;transform:translateY(-2px)}
+.btn-outline{border:2px solid rgba(255,255,255,0.5);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:#fff}
+.hero-image{display:flex;justify-content:center}
+.hero-graphic{width:100%;max-width:450px;aspect-ratio:1;background:rgba(255,255,255,0.1);border-radius:30px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2)}
+.hero-graphic svg{width:60%;height:60%;opacity:0.9}
+.hero-stats{display:flex;gap:40px;margin-top:40px}
+.stat{text-align:center}
+.stat-number{font-size:36px;font-weight:800}
+.stat-label{font-size:13px;opacity:0.8}
+
+/* Services */
+.services{padding:100px 20px;background:#f8fafc}
+.container{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-size:36px;font-weight:800;color:#1e3a8a;margin-bottom:15px}
+.section-header p{font-size:18px;color:#64748b;max-width:600px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.service-card{background:#fff;border-radius:20px;padding:40px 30px;box-shadow:0 4px 20px rgba(0,0,0,0.05);transition:all 0.3s;border:1px solid #e2e8f0}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 10px 40px rgba(0,0,0,0.1)}
+.service-icon{width:70px;height:70px;background:linear-gradient(135deg,#dbeafe,#eff6ff);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:20px}
+.service-card h3{font-size:20px;font-weight:700;color:#1e3a8a;margin-bottom:10px}
+.service-card p{color:#64748b;font-size:15px}
+
+/* About */
+.about{padding:100px 20px;background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-image{background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:20px;padding:40px;color:#fff}
+.license-card{background:rgba(255,255,255,0.15);border-radius:15px;padding:30px;backdrop-filter:blur(10px)}
+.license-card h3{font-size:14px;opacity:0.8;margin-bottom:5px}
+.license-card p{font-size:24px;font-weight:700}
+.credentials{margin-top:30px;display:grid;gap:15px}
+.credential{display:flex;align-items:center;gap:12px;font-size:15px}
+.credential-icon{width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.about-content h2{font-size:36px;font-weight:800;color:#1e3a8a;margin-bottom:20px}
+.about-content p{color:#64748b;margin-bottom:20px;font-size:16px}
+.about-list{list-style:none;margin:30px 0}
+.about-list li{padding:10px 0;display:flex;align-items:center;gap:12px;font-size:15px}
+.about-list li::before{content:'✓';width:24px;height:24px;background:#dcfce7;color:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+
+/* Process */
+.process{padding:100px 20px;background:#1e3a8a;color:#fff}
+.process .section-header h2{color:#fff}
+.process .section-header p{color:rgba(255,255,255,0.8)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px}
+.process-step{text-align:center;position:relative}
+.step-number{width:60px;height:60px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:0 auto 20px}
+.process-step h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.process-step p{font-size:14px;opacity:0.8}
+
+/* Contact */
+.contact{padding:100px 20px;background:#f8fafc}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-info h2{font-size:36px;font-weight:800;color:#1e3a8a;margin-bottom:20px}
+.contact-info p{color:#64748b;margin-bottom:30px}
+.contact-item{display:flex;align-items:flex-start;gap:15px;margin-bottom:25px}
+.contact-icon{width:50px;height:50px;background:#dbeafe;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-item h4{font-weight:600;color:#1e3a8a;margin-bottom:3px}
+.contact-item p{color:#64748b;font-size:14px}
+.contact-form{background:#fff;border-radius:20px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:600;margin-bottom:8px;font-size:14px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:15px;border:1px solid #e2e8f0;border-radius:10px;font-size:16px;font-family:inherit}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:#3b82f6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.submit-btn{width:100%;padding:15px;background:#1e3a8a;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.3s}
+.submit-btn:hover{background:#1e40af}
+
+/* Footer */
+.footer{background:#0f172a;color:#fff;padding:60px 20px 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto}
+.footer-brand .logo{margin-bottom:20px}
+.footer-brand .logo-icon{background:#fff;color:#1e3a8a}
+.footer-brand .logo-text{color:#fff}
+.footer-brand .logo-text span{color:#94a3b8}
+.footer-brand p{color:#94a3b8;font-size:14px;max-width:300px}
+.footer-col h4{font-weight:700;margin-bottom:20px;font-size:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:12px}
+.footer-col a{color:#94a3b8;font-size:14px;transition:color 0.3s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding-top:30px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#64748b}
+.social-links{display:flex;gap:15px}
+.social-links a{width:40px;height:40px;background:#1e293b;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#94a3b8;transition:all 0.3s}
+.social-links a:hover{background:#3b82f6;color:#fff}
+
+/* Client Portal Button */
+.portal-float{position:fixed;bottom:30px;right:30px;z-index:999}
+.portal-btn{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:15px 25px;border-radius:50px;font-weight:600;box-shadow:0 10px 30px rgba(30,58,138,0.4);transition:all 0.3s}
+.portal-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(30,58,138,0.5)}
+
+/* Responsive */
+@media(max-width:1024px){
+  .hero-container,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-content{text-align:center}
+  .hero-content h1{font-size:36px}
+  .hero-buttons{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-image{order:-1}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mobile-menu{display:flex}
+  .services-grid,.process-steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:20px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <div class="logo-icon">PV</div>
+      <div class="logo-text">Point View<span>Engineering & Surveying</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="app.html" class="nav-btn">Client Portal</a>
+    </div>
+    <div class="mobile-menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1>Professional Land Surveying Services</h1>
+      <p>Licensed geodetic engineering solutions for subdivision, consolidation, relocation surveys and more. Precision and integrity in every measurement.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-white">Request a Quote</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-graphic">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="80" stroke="white" stroke-width="2" stroke-dasharray="10 5"/>
+          <circle cx="100" cy="100" r="50" stroke="white" stroke-width="2"/>
+          <circle cx="100" cy="100" r="5" fill="white"/>
+          <line x1="100" y1="20" x2="100" y2="50" stroke="white" stroke-width="2"/>
+          <line x1="100" y1="150" x2="100" y2="180" stroke="white" stroke-width="2"/>
+          <line x1="20" y1="100" x2="50" y2="100" stroke="white" stroke-width="2"/>
+          <line x1="150" y1="100" x2="180" y2="100" stroke="white" stroke-width="2"/>
+          <path d="M100 30 L105 45 H95 Z" fill="white"/>
+          <circle cx="60" cy="60" r="8" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="2"/>
+          <circle cx="140" cy="140" r="8" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="2"/>
+          <circle cx="140" cy="60" r="8" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="2"/>
+          <line x1="60" y1="60" x2="140" y2="60" stroke="white" stroke-width="1" stroke-dasharray="5 3"/>
+          <line x1="140" y1="60" x2="140" y2="140" stroke="white" stroke-width="1" stroke-dasharray="5 3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Comprehensive geodetic engineering and land surveying solutions for all your property needs</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <h3>Subdivision Survey</h3>
+        <p>Professional subdivision of land parcels with accurate measurements and complete documentation for LMB/DENR approval.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <h3>Consolidation Survey</h3>
+        <p>Merge multiple adjacent lots into a single property with proper technical descriptions and survey plans.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📍</div>
+        <h3>Relocation Survey</h3>
+        <p>Verify and establish property boundaries on the ground with monument recovery and installation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏝️</div>
+        <h3>Isolated Survey</h3>
+        <p>Survey of public lands for titling purposes with complete DENR-CENRO/PENRO documentation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">↔️</div>
+        <h3>Lot Line Adjustment</h3>
+        <p>Modify boundaries between adjacent properties with proper agreements and approved survey plans.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Technical Assistance</h3>
+        <p>Expert consultation on land matters, boundary disputes, and property documentation requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="license-card">
+          <h3>Licensed Geodetic Engineer</h3>
+          <p>PRC License No. 10944</p>
+        </div>
+        <div class="credentials">
+          <div class="credential">
+            <div class="credential-icon">🎓</div>
+            <span>BS Geodetic Engineering</span>
+          </div>
+          <div class="credential">
+            <div class="credential-icon">📜</div>
+            <span>PRC Licensed Professional</span>
+          </div>
+          <div class="credential">
+            <div class="credential-icon">🏢</div>
+            <span>DENR Accredited Surveyor</span>
+          </div>
+          <div class="credential">
+            <div class="credential-icon">⭐</div>
+            <span>Member, GEODETIC ENGINEERS OF THE PHILS</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <h2>About Point View Engineering</h2>
+        <p>Point View Engineering and Surveying Consultancy is committed to delivering precise, reliable, and professional geodetic engineering services. With years of experience and a dedication to excellence, we ensure every project meets the highest standards of accuracy and compliance.</p>
+        <p>Our team combines technical expertise with modern surveying technology to provide efficient solutions for residential, commercial, and agricultural land surveying needs.</p>
+        <ul class="about-list">
+          <li>State-of-the-art surveying equipment</li>
+          <li>Complete documentation and processing</li>
+          <li>Transparent project tracking and updates</li>
+          <li>Direct coordination with government agencies</li>
+          <li>Professional reports and certificates</li>
+        </ul>
+        <a href="#contact" class="btn btn-white" style="background:#1e3a8a;color:#fff">Get Started Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Process</h2>
+      <p>A streamlined approach to deliver your survey requirements efficiently</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h3>Consultation</h3>
+        <p>Discuss your requirements and gather necessary documents for assessment</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h3>Fieldwork</h3>
+        <p>Conduct ground survey with precision equipment and monument verification</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h3>Processing</h3>
+        <p>Prepare survey plans, technical descriptions, and required documentation</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h3>Delivery</h3>
+        <p>Submit to agencies, follow up for approval, and release final documents</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Ready to start your project? Contact us for a free consultation and quotation. We're here to help with all your land surveying needs.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Office Location</h4>
+            <p>Bulacan, Philippines</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email Us</h4>
+            <p>pointviewengineering@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>Call Us</h4>
+            <p>+63 XXX XXX XXXX</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <h4>Business Hours</h4>
+            <p>Monday - Saturday: 8:00 AM - 5:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="inquiryForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Juan Dela Cruz" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+63 XXX XXX XXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select required>
+              <option value="">Select a service...</option>
+              <option>Subdivision Survey</option>
+              <option>Consolidation Survey</option>
+              <option>Consolidation-Subdivision Survey</option>
+              <option>Relocation Survey</option>
+              <option>Isolated Survey</option>
+              <option>Lot Line Adjustment Survey</option>
+              <option>Other / Consultation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Property Location</label>
+            <input type="text" placeholder="City/Municipality, Province" required>
+          </div>
+          <div class="form-group">
+            <label>Message / Details</label>
+            <textarea rows="4" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">PV</div>
+        <div class="logo-text">Point View<span>Engineering & Surveying</span></div>
+      </a>
+      <p>Professional geodetic engineering and land surveying services. Precision, integrity, and excellence in every project.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Subdivision Survey</a></li>
+        <li><a href="#services">Consolidation Survey</a></li>
+        <li><a href="#services">Relocation Survey</a></li>
+        <li><a href="#services">Isolated Survey</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="app.html">Client Portal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:pointviewengineering@gmail.com">pointviewengineering@gmail.com</a></li>
+        <li><a href="#">Bulacan, Philippines</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Point View Engineering and Surveying Consultancy. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Email">@</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Portal Button -->
+<div class="portal-float">
+  <a href="app.html" class="portal-btn">
+    <span>📊</span> Client Portal
+  </a>
+</div>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Form submission
+document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('Thank you for your inquiry! We will contact you within 24 hours.');
+  this.reset();
+});
+
+// Mobile menu (basic toggle)
+document.querySelector('.mobile-menu').addEventListener('click', function() {
+  const nav = document.querySelector('.nav-links');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  nav.style.position = 'absolute';
+  nav.style.top = '70px';
+  nav.style.left = '0';
+  nav.style.right = '0';
+  nav.style.background = '#fff';
+  nav.style.flexDirection = 'column';
+  nav.style.padding = '20px';
+  nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+});
+</script>
+</body>
+</html>

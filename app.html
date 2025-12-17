@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Point View">
+<title>Client Portal - Point View Engineering</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231e3a8a' width='100' height='100' rx='15'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='white' font-weight='bold'>PV</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f1f5f9;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+input,select,textarea{font-size:16px!important;border-radius:8px;border:1px solid #cbd5e1;padding:12px;width:100%}
+button{border:none;cursor:pointer;font-size:16px}
+.hidden{display:none!important}
+.login-screen{min-height:100vh;background:linear-gradient(135deg,#1e3a8a,#1e40af,#1e3a8a);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:350px}
+.login-logo{width:80px;height:80px;background:#fff;border-radius:20px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;color:#1e3a8a;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.login-title{color:#fff;text-align:center;font-size:24px;margin-bottom:5px}
+.login-subtitle{color:#93c5fd;text-align:center;font-size:14px;margin-bottom:30px}
+.login-form{background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+.login-form h2{text-align:center;margin-bottom:5px}
+.login-form p{text-align:center;color:#64748b;font-size:14px;margin-bottom:20px}
+.login-form input{margin-bottom:15px}
+.login-btn{width:100%;padding:15px;background:#2563eb;color:#fff;border-radius:10px;font-weight:600}
+.login-btn:disabled{background:#cbd5e1}
+.error-msg{color:#dc2626;font-size:14px;margin-bottom:10px;text-align:center}
+.back-link{display:block;text-align:center;color:#93c5fd;margin-top:20px;font-size:14px}
+.header{background:linear-gradient(90deg,#1e3a8a,#1d4ed8);color:#fff;padding:15px 20px;position:sticky;top:0;z-index:100}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:20px}
+.header p{font-size:12px;color:#93c5fd}
+.header-btns{display:flex;gap:10px}
+.header-btn{background:rgba(255,255,255,0.2);padding:10px;border-radius:10px;color:#fff}
+.header-btn.primary{background:#fff;color:#1e3a8a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.stat-card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.stat-card .label{font-size:12px;color:#64748b}
+.stat-card .value{font-size:24px;font-weight:bold}
+.stat-card .value.amber{color:#d97706}
+.stat-card .value.red{color:#dc2626}
+.stat-card .value.green{color:#16a34a}
+.alert{margin:0 15px 15px;background:#fef3c7;border:1px solid #fcd34d;border-radius:15px;padding:15px;display:flex;align-items:center;gap:12px}
+.alert-icon{font-size:24px}
+.alert-text h3{color:#92400e;font-size:14px;font-weight:600}
+.alert-text p{color:#a16207;font-size:13px}
+.section{background:#fff;margin:15px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05);overflow:hidden}
+.section-header{padding:15px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-weight:600}
+.section-header.amber{background:#fffbeb}
+.section-header.green{background:#f0fdf4}
+.section-header.red{background:#fef2f2}
+.section-header.blue{background:#eff6ff}
+.project-item{padding:15px;border-bottom:1px solid #f1f5f9}
+.project-item:last-child{border-bottom:none}
+.project-name{font-weight:600;margin-bottom:3px}
+.project-type{font-size:13px;color:#64748b}
+.progress-row{display:flex;gap:15px;margin-top:10px}
+.progress-item{flex:1}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-bottom:3px}
+.progress-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px}
+.progress-fill.blue{background:#3b82f6}
+.progress-fill.green{background:#22c55e}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:500}
+.badge.amber{background:#fef3c7;color:#92400e}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.blue{background:#dbeafe;color:#1e40af}
+.checklist-item{padding:12px 15px;border-bottom:1px solid #f1f5f9;display:flex;align-items:flex-start;gap:12px}
+.checklist-item:last-child{border-bottom:none}
+.checklist-item.done{background:#f0fdf4}
+.check-icon{width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.check-icon.checked{background:#22c55e;border-color:#22c55e;color:#fff}
+.check-text{flex:1;font-size:14px}
+.check-text.strikethrough{text-decoration:line-through;color:#94a3b8}
+.check-date{font-size:11px;color:#94a3b8;margin-top:2px}
+.check-amount{text-align:right;font-weight:600}
+.check-amount.green{color:#16a34a}
+.check-pct{font-size:11px;color:#94a3b8}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#94a3b8;font-size:11px;position:relative}
+.nav-btn.active{color:#2563eb}
+.nav-badge{position:absolute;top:5px;right:25%;background:#f59e0b;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.modal-content{background:#fff;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.modal-header{padding:20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:10}
+.modal-header h2{font-size:18px}
+.close-btn{font-size:24px;color:#94a3b8;background:none}
+.modal-body{padding:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.submit-btn{width:100%;padding:15px;background:#2563eb;color:#fff;border-radius:10px;font-weight:600;margin-top:10px}
+.delete-btn{width:100%;padding:15px;background:#fef2f2;color:#dc2626;border-radius:10px;font-weight:600;margin-top:10px}
+.endorse-btn{width:100%;padding:12px;background:#16a34a;color:#fff;border-radius:10px;font-weight:600;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;padding:15px}
+.cal-nav button{padding:10px;background:none;font-size:20px}
+.cal-nav h2{font-size:16px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 10px 15px}
+.cal-day-header{text-align:center;font-size:12px;color:#64748b;padding:5px}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:14px;background:#f8fafc}
+.cal-day.today{border:2px solid #2563eb}
+.cal-day.empty{background:transparent}
+.cal-dot{width:6px;height:6px;background:#2563eb;border-radius:50%;margin-top:3px}
+.cal-target-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-top:1px solid #e2e8f0;color:#64748b;font-size:14px}
+.detail-header{background:#1e3a8a;color:#fff;padding:15px 20px;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:100}
+.back-btn{background:none;color:#fff;font-size:24px}
+.detail-title{flex:1}
+.detail-title h1{font-size:18px}
+.detail-title p{font-size:13px;color:#93c5fd}
+.endorse-header-btn{background:#22c55e;color:#fff;padding:8px 15px;border-radius:8px;font-size:14px}
+.empty{padding:40px;text-align:center;color:#64748b}
+.empty button{color:#2563eb;background:none;margin-top:10px}
+.content{padding-bottom:80px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const APP_PASSWORD="pves2025!";
+const STORAGE_KEY="pv_data";
+const SURVEY_TYPES={"Subdivision Survey":{agency:"LMB/DENR",clientReqs:["Owner's Duplicate Certificate of Title","Tax Declaration","Real Property Tax Clearance","Valid IDs of owner/s","Special Power of Attorney (if represented)","Vicinity Map","Previous survey plans","Development Permit (if applicable)"],deliverables:["Fieldwork / Ground Survey","Data Processing","Subdivision Plan Preparation","Technical Description","Lot Data Computation","Submission to LMB/DENR","Follow-up until Approval","Release of Approved Plan"]},"Consolidation Survey":{agency:"LMB/DENR",clientReqs:["All Owner's Duplicate Certificates of Title","Tax Declarations for all lots","Real Property Tax Clearance","Valid IDs of all owners","Joint Affidavit of Owners","Special Power of Attorney","Previous survey plans"],deliverables:["Fieldwork / Ground Survey","Data Processing","Consolidation Plan Preparation","Technical Description","Submission to LMB/DENR","Follow-up until Approval","Release of Approved Plan"]},"Consolidation-Subdivision":{agency:"LMB/DENR",clientReqs:["All Owner's Duplicate Certificates of Title","Tax Declarations","Real Property Tax Clearance","Valid IDs of all owners","Joint Affidavit of Owners","Special Power of Attorney","Development Permit","Proposed lot allocation scheme"],deliverables:["Fieldwork / Ground Survey","Data Processing","Consolidation-Subdivision Plan","Technical Descriptions","Lot Data Computation","Submission to LMB/DENR","Follow-up until Approval","Release of Approved Plan"]},"Isolated Survey":{agency:"DENR-CENRO/PENRO",clientReqs:["Application for Isolated Survey","Tax Declaration","CENRO Certification","Sketch Plan / Location Map","Valid IDs","Affidavit of Ownership/Possession","Barangay Certification","Proof of occupation"],deliverables:["Fieldwork / Ground Survey","Data Processing","Isolated Survey Plan","Technical Description","Submission to DENR-CENRO","Follow-up until Approval","Release of Approved Plan"]},"Relocation Survey":{agency:"For Client Reference",clientReqs:["Owner's Duplicate Certificate of Title","Tax Declaration","Approved Survey Plan","Technical Description","Valid IDs","Authorization Letter","Site access coordination"],deliverables:["Fieldwork / Ground Survey","Monument Recovery/Installation","Data Processing","Relocation Plan","Relocation Survey Report","Certificate of Relocation Survey","Release of Documents"]},"Lot Line Adjustment":{agency:"LMB/DENR",clientReqs:["Owner's Duplicate Certificates of Title","Tax Declarations","Joint Affidavit of Owners","Deed of Exchange / Agreement","Valid IDs","Previous survey plans","Proposed adjustment scheme"],deliverables:["Fieldwork / Ground Survey","Data Processing","Lot Line Adjustment Plan","Technical Descriptions","Submission to LMB/DENR","Follow-up until Approval","Release of Approved Plan"]}};
+const MILESTONES=[{name:"Upon Signing of Contract",pct:30},{name:"Upon Completion of Fieldwork",pct:30},{name:"Upon Submission to Agency",pct:20},{name:"Upon Release of Approved Plan",pct:20}];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let state={auth:false,projects:[],tab:"dashboard",selected:null,showNew:false,showSettings:false,showTargets:false,calDate:new Date(),targets:{},defTarget:10};
+function loadData(){try{const d=localStorage.getItem(STORAGE_KEY);if(d){const p=JSON.parse(d);state.projects=p.projects||[];state.targets=p.targets||{};state.defTarget=p.defTarget||10}}catch(e){}}
+function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({projects:state.projects,targets:state.targets,defTarget:state.defTarget}))}catch(e){}}
+function fmt(n){return"₱"+n.toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function physical(p){const d=p.deliverables.filter(x=>x.done).length;return p.deliverables.length?(d/p.deliverables.length)*100:0}
+function financial(p){const pd=p.payments.filter(m=>m.paid).reduce((s,m)=>s+m.amount,0);return p.contractAmount?(pd/p.contractAmount)*100:0}
+function outstanding(p){const pd=p.payments.filter(m=>m.paid).reduce((s,m)=>s+m.amount,0);return p.contractAmount-pd}
+function fieldworkDone(p){const fw=p.deliverables.find(d=>d.name.toLowerCase().includes("fieldwork"));return fw?fw.done:false}
+function variance(ph,fi){const d=ph-fi;if(d>20)return{msg:"Bill Now",cls:"amber"};if(d<-20)return{msg:"Deliver",cls:"blue"};return{msg:"On Track",cls:"green"}}
+function getQueue(){return state.projects.filter(p=>fieldworkDone(p)&&!p.endorsed)}
+function render(){const app=document.getElementById("app");if(!state.auth){app.innerHTML=renderLogin();return}if(state.selected!==null){app.innerHTML=renderDetail();return}let content="";if(state.tab==="dashboard")content=renderDashboard();else if(state.tab==="queue")content=renderQueue();else if(state.tab==="calendar")content=renderCalendar();app.innerHTML=renderHeader()+'<div class="content">'+content+"</div>"+renderNav()+(state.showNew?renderNewModal():"")+(state.showSettings?renderSettingsModal():"")+(state.showTargets?renderTargetsModal():"")}
+function renderLogin(){return'<div class="login-screen"><div class="login-box"><div class="login-logo">PV</div><h1 class="login-title">Client Portal</h1><p class="login-subtitle">Point View Engineering</p><div class="login-form"><h2>Welcome Back</h2><p>Enter password to continue</p><div id="login-error" class="error-msg hidden"></div><input type="password" id="password" placeholder="Enter password"><button class="login-btn" onclick="doLogin()">Sign In</button></div><a href="index.html" class="back-link">← Back to Website</a></div></div>'}
+function renderHeader(){return'<header class="header"><div class="header-top"><div><h1>Point View Engineering</h1><p>Project Management</p></div><div class="header-btns"><button class="header-btn" onclick="state.showSettings=true;render()">⚙️</button><button class="header-btn primary" onclick="state.showNew=true;render()">+</button></div></div></header>'}
+function renderNav(){const q=getQueue();return'<nav class="bottom-nav"><button class="nav-btn '+(state.tab==="dashboard"?"active":"")+'" onclick="state.tab=\'dashboard\';render()">📊<span>Dashboard</span></button><button class="nav-btn '+(state.tab==="queue"?"active":"")+'" onclick="state.tab=\'queue\';render()">⏰<span>Queue</span>'+(q.length?'<span class="nav-badge">'+q.length+"</span>":"")+'</button><button class="nav-btn '+(state.tab==="calendar"?"active":"")+'" onclick="state.tab=\'calendar\';render()">📅<span>Calendar</span></button></nav>'}
+function renderDashboard(){const q=getQueue();const tc=state.projects.reduce((s,p)=>s+p.contractAmount,0);const to=state.projects.reduce((s,p)=>s+outstanding(p),0);let pl="";if(state.projects.length===0){pl='<div class="empty"><p>No projects yet</p><button onclick="state.showNew=true;render()">Create your first project</button></div>'}else{pl=state.projects.map((p,i)=>{const ph=physical(p),fi=financial(p),v=variance(ph,fi);return'<div class="project-item" onclick="state.selected='+i+';render()"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="project-name">'+p.clientName+'</div><div class="project-type">'+p.surveyType+'</div></div><span class="badge '+v.cls+'">'+v.msg+'</span></div><div class="progress-row"><div class="progress-item"><div class="progress-label"><span>Physical</span><span>'+ph.toFixed(0)+'%</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:'+ph+'%"></div></div></div><div class="progress-item"><div class="progress-label"><span>Financial</span><span>'+fi.toFixed(0)+'%</span></div><div class="progress-bar"><div class="progress-fill green" style="width:'+fi+'%"></div></div></div></div></div>'}).join("")}return'<div class="stats"><div class="stat-card"><div class="label">Total Projects</div><div class="value">'+state.projects.length+'</div></div><div class="stat-card"><div class="label">Ready for Plan Prep</div><div class="value amber">'+q.length+'</div></div><div class="stat-card"><div class="label">Contract Value</div><div class="value">'+fmt(tc)+'</div></div><div class="stat-card"><div class="label">Outstanding</div><div class="value red">'+fmt(to)+'</div></div></div>'+(q.length?'<div class="alert" onclick="state.tab=\'queue\';render()"><div class="alert-icon">⏰</div><div class="alert-text"><h3>'+q.length+' Ready for Plan Prep</h3><p>Tap to view queue</p></div></div>':'')+'<div class="section"><div class="section-header">All Projects</div>'+pl+"</div>"}
+function renderQueue(){const q=getQueue();const e=state.projects.filter(p=>p.endorsed);return'<div class="section"><div class="section-header amber">Ready for Plan Prep</div>'+(q.length===0?'<div class="empty">✅ All caught up!</div>':q.map(p=>{const idx=state.projects.indexOf(p);return'<div class="project-item"><div onclick="state.selected='+idx+';render()"><div class="project-name">'+p.clientName+'</div><div class="project-type">'+p.surveyType+'</div><div class="project-type">'+(p.scope||p.location||"")+'</div></div><button class="endorse-btn" onclick="endorseProject('+idx+')">➡️ Endorse for Plan Prep</button></div>'}).join(""))+'</div><div class="section"><div class="section-header green">Endorsed</div>'+(e.length===0?'<div class="empty">No endorsed projects yet</div>':e.map(p=>{const idx=state.projects.indexOf(p);return'<div class="project-item" onclick="state.selected='+idx+';render()"><div class="project-name">'+p.clientName+'</div><div class="project-type">'+p.surveyType+" • Endorsed: "+p.endorsedDate+"</div></div>"}).join(""))+"</div>"}
+function renderCalendar(){const y=state.calDate.getFullYear();const m=state.calDate.getMonth();const fd=new Date(y,m,1).getDay();const ld=new Date(y,m+1,0).getDate();const td=new Date();const ms=y+"-"+String(m+1).padStart(2,"0")+"-01";const me=y+"-"+String(m+1).padStart(2,"0")+"-31";const mp=state.projects.filter(p=>(p.startDate>=ms&&p.startDate<=me)||(p.fieldworkDate>=ms&&p.fieldworkDate<=me));const dn=mp.filter(p=>fieldworkDone(p)).length;const tgt=state.targets[y+"-"+m]??state.defTarget;const pct=tgt?Math.min((dn/tgt)*100,100):0;let days="";for(let i=0;i<fd;i++)days+='<div class="cal-day empty"></div>';for(let d=1;d<=ld;d++){const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const hp=state.projects.some(p=>p.startDate===ds||p.fieldworkDate===ds);const it=td.getDate()===d&&td.getMonth()===m&&td.getFullYear()===y;days+='<div class="cal-day '+(it?"today":"")+'">'+d+(hp?'<div class="cal-dot"></div>':"")+"</div>"}return'<div class="stats"><div class="stat-card"><div class="label">Projects</div><div class="value">'+mp.length+'</div></div><div class="stat-card"><div class="label">Done</div><div class="value green">'+dn+'</div></div><div class="stat-card"><div class="label">Target</div><div class="value">'+tgt+'</div></div><div class="stat-card"><div class="label">Progress</div><div class="value">'+pct.toFixed(0)+'%</div></div></div><div class="section"><div class="cal-nav"><button onclick="prevMonth()">◀</button><h2>'+MONTHS[m]+" "+y+'</h2><button onclick="nextMonth()">▶</button></div><div class="cal-grid"><div class="cal-day-header">S</div><div class="cal-day-header">M</div><div class="cal-day-header">T</div><div class="cal-day-header">W</div><div class="cal-day-header">T</div><div class="cal-day-header">F</div><div class="cal-day-header">S</div>'+days+'</div><button class="cal-target-btn" onclick="state.showTargets=true;render()">⚙️ Adjust Monthly Target</button></div>'}
+function renderDetail(){const p=state.projects[state.selected];const ph=physical(p),fi=financial(p),v=variance(ph,fi);return'<header class="detail-header"><button class="back-btn" onclick="state.selected=null;render()">←</button><div class="detail-title"><h1>'+p.clientName+'</h1><p>'+p.surveyType+'</p></div>'+(fieldworkDone(p)&&!p.endorsed?'<button class="endorse-header-btn" onclick="endorseProject('+state.selected+')">Endorse</button>':"")+'</header><div class="content" style="padding:15px"><div class="section" style="margin:0 0 15px"><div class="section-header">Project Info</div><div style="padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px"><div><div style="color:#64748b;font-size:12px">Representative</div><div>'+(p.rep||"N/A")+'</div></div><div><div style="color:#64748b;font-size:12px">Agent</div><div>'+(p.agent||"N/A")+'</div></div><div><div style="color:#64748b;font-size:12px">Location</div><div>'+(p.location||"N/A")+'</div></div><div><div style="color:#64748b;font-size:12px">Agency</div><div>'+p.agency+"</div></div></div>"+(p.scope?'<div style="padding:0 15px 15px;font-size:14px"><div style="color:#64748b;font-size:12px">Scope</div><div>'+p.scope+"</div></div>":"")+'</div><div class="stats" style="padding:0;margin-bottom:15px"><div class="stat-card"><div class="label">Contract</div><div class="value" style="font-size:18px">'+fmt(p.contractAmount)+'</div></div><div class="stat-card"><div class="label">Outstanding</div><div class="value amber" style="font-size:18px">'+fmt(outstanding(p))+'</div></div></div><div class="section" style="margin:0 0 15px"><div class="section-header">Progress</div><div style="padding:15px"><div style="margin-bottom:15px"><div class="progress-label"><span>Physical</span><span style="font-weight:bold;color:#3b82f6">'+ph.toFixed(0)+'%</span></div><div class="progress-bar" style="height:10px"><div class="progress-fill blue" style="width:'+ph+'%"></div></div></div><div><div class="progress-label"><span>Financial</span><span style="font-weight:bold;color:#22c55e">'+fi.toFixed(0)+'%</span></div><div class="progress-bar" style="height:10px"><div class="progress-fill green" style="width:'+fi+'%"></div></div></div><div style="margin-top:15px;padding:10px;border-radius:10px;text-align:center" class="badge '+v.cls+'">'+v.msg+'</div></div></div><div class="section" style="margin:0 0 15px"><div class="section-header red">Client Obligations</div>'+p.clientReqs.map((r,i)=>'<div class="checklist-item '+(r.done?"done":"")+'" onclick="toggleClientReq('+i+')"><div class="check-icon '+(r.done?"checked":"")+'">'+(r.done?"✓":"")+'</div><div><div class="check-text '+(r.done?"strikethrough":"")+'">'+r.name+"</div>"+(r.date?'<div class="check-date">Received: '+r.date+"</div>":"")+"</div></div>").join("")+'</div><div class="section" style="margin:0 0 15px"><div class="section-header blue">Our Obligations</div>'+p.deliverables.map((d,i)=>'<div class="checklist-item '+(d.done?"done":"")+'" onclick="toggleDeliverable('+i+')"><div class="check-icon '+(d.done?"checked":"")+'">'+(d.done?"✓":"")+'</div><div><div class="check-text '+(d.done?"strikethrough":"")+'">'+d.name+"</div>"+(d.date?'<div class="check-date">Completed: '+d.date+"</div>":"")+"</div></div>").join("")+'</div><div class="section" style="margin:0 0 15px"><div class="section-header green">Payments</div>'+p.payments.map((m,i)=>'<div class="checklist-item '+(m.paid?"done":"")+'" onclick="togglePayment('+i+')"><div class="check-icon '+(m.paid?"checked":"")+'">'+(m.paid?"✓":"")+'</div><div class="check-text '+(m.paid?"strikethrough":"")+'" style="flex:1">'+m.name+(m.date?'<div class="check-date">Paid: '+m.date+"</div>":"")+'</div><div class="check-amount '+(m.paid?"green":"")+'">'+fmt(m.amount)+'<div class="check-pct">'+m.pct+"%</div></div></div>").join("")+'</div><button class="delete-btn" onclick="deleteProject()">Delete Project</button></div>'}
+function renderNewModal(){const types=Object.keys(SURVEY_TYPES).map(t=>'<option value="'+t+'">'+t+"</option>").join("");return'<div class="modal" onclick="if(event.target===this){state.showNew=false;render()}"><div class="modal-content"><div class="modal-header"><h2>New Project</h2><button class="close-btn" onclick="state.showNew=false;render()">×</button></div><div class="modal-body"><div class="form-group"><label>Client Name *</label><input type="text" id="f-client"></div><div class="form-row"><div class="form-group"><label>Representative</label><input type="text" id="f-rep"></div><div class="form-group"><label>Agent</label><input type="text" id="f-agent"></div></div><div class="form-group"><label>Survey Type *</label><select id="f-type"><option value="">Select...</option>'+types+'</select></div><div class="form-group"><label>Contract Amount (₱) *</label><input type="number" id="f-amount"></div><div class="form-group"><label>Scope of Work</label><textarea id="f-scope" rows="2"></textarea></div><div class="form-group"><label>Location</label><input type="text" id="f-location"></div><div class="form-row"><div class="form-group"><label>Start Date</label><input type="date" id="f-start"></div><div class="form-group"><label>Fieldwork Date</label><input type="date" id="f-fieldwork"></div></div><button class="submit-btn" onclick="createProject()">Create Project</button></div></div></div>'}
+function renderSettingsModal(){return'<div class="modal" onclick="if(event.target===this){state.showSettings=false;render()}"><div class="modal-content" style="border-radius:20px;max-height:none"><div class="modal-header"><h2>Settings</h2><button class="close-btn" onclick="state.showSettings=false;render()">×</button></div><div class="modal-body"><a href="index.html" style="display:block;width:100%;padding:15px;background:#eff6ff;color:#1e40af;border-radius:10px;font-weight:600;text-align:center;margin-bottom:10px">🌐 Go to Website</a><button class="delete-btn" onclick="doLogout()">🚪 Sign Out</button></div></div></div>'}
+function renderTargetsModal(){const y=state.calDate.getFullYear();const m=state.calDate.getMonth();return'<div class="modal" onclick="if(event.target===this){state.showTargets=false;render()}"><div class="modal-content" style="border-radius:20px;max-height:none"><div class="modal-header"><h2>Monthly Targets</h2><button class="close-btn" onclick="state.showTargets=false;render()">×</button></div><div class="modal-body"><div class="form-group"><label>Default Target</label><input type="number" id="f-def-target" value="'+state.defTarget+'"></div><div class="form-group"><label>'+MONTHS[m]+" "+y+' Target</label><input type="number" id="f-month-target" value="'+(state.targets[y+"-"+m]??state.defTarget)+'"></div><button class="submit-btn" onclick="saveTargets()">Save</button></div></div></div>'}
+function doLogin(){const pw=document.getElementById("password").value;const err=document.getElementById("login-error");if(pw===APP_PASSWORD){state.auth=true;render()}else{err.textContent="Incorrect password";err.classList.remove("hidden");document.getElementById("password").value=""}}
+function doLogout(){state.auth=false;state.showSettings=false;render()}
+function createProject(){const client=document.getElementById("f-client").value.trim();const type=document.getElementById("f-type").value;const amount=parseFloat(document.getElementById("f-amount").value)||0;if(!client||!type||!amount){alert("Please fill required fields");return}const cfg=SURVEY_TYPES[type];const p={clientName:client,rep:document.getElementById("f-rep").value.trim(),agent:document.getElementById("f-agent").value.trim(),surveyType:type,scope:document.getElementById("f-scope").value.trim(),location:document.getElementById("f-location").value.trim(),startDate:document.getElementById("f-start").value,fieldworkDate:document.getElementById("f-fieldwork").value,contractAmount:amount,agency:cfg.agency,endorsed:false,endorsedDate:null,clientReqs:cfg.clientReqs.map((r,i)=>({id:i,name:r,done:false,date:null})),deliverables:cfg.deliverables.map((d,i)=>({id:i,name:d,done:false,date:null})),payments:MILESTONES.map((m,i)=>({id:i,name:m.name,pct:m.pct,amount:amount*m.pct/100,paid:false,date:null}))};state.projects.push(p);state.showNew=false;saveData();render()}
+function toggleClientReq(i){const p=state.projects[state.selected];p.clientReqs[i].done=!p.clientReqs[i].done;p.clientReqs[i].date=p.clientReqs[i].done?new Date().toISOString().split("T")[0]:null;saveData();render()}
+function toggleDeliverable(i){const p=state.projects[state.selected];p.deliverables[i].done=!p.deliverables[i].done;p.deliverables[i].date=p.deliverables[i].done?new Date().toISOString().split("T")[0]:null;saveData();render()}
+function togglePayment(i){const p=state.projects[state.selected];p.payments[i].paid=!p.payments[i].paid;p.payments[i].date=p.payments[i].paid?new Date().toISOString().split("T")[0]:null;saveData();render()}
+function endorseProject(idx){state.projects[idx].endorsed=true;state.projects[idx].endorsedDate=new Date().toISOString().split("T")[0];saveData();render()}
+function deleteProject(){if(confirm("Delete this project?")){state.projects.splice(state.selected,1);state.selected=null;saveData();render()}}
+function prevMonth(){state.calDate=new Date(state.calDate.getFullYear(),state.calDate.getMonth()-1);render()}
+function nextMonth(){state.calDate=new Date(state.calDate.getFullYear(),state.calDate.getMonth()+1);render()}
+function saveTargets(){const y=state.calDate.getFullYear();const m=state.calDate.getMonth();state.defTarget=parseInt(document.getElementById("f-def-target").value)||10;state.targets[y+"-"+m]=parseInt(document.getElementById("f-month-target").value)||state.defTarget;state.showTargets=false;saveData();render()}
+loadData();render();
+document.addEventListener("keypress",function(e){if(e.key==="Enter"&&!state.auth){doLogin()}});
+</script>
+</body>
+</html>
